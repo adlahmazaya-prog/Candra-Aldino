@@ -1,0 +1,459 @@
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+scroll-behavior:smooth;
+}
+
+body{
+background:#FEF9F3;
+overflow-x:hidden;
+color:#6d4c5b;
+}
+
+/* ====================
+FLOATING HEARTS
+==================== */
+
+.floating-hearts{
+position:fixed;
+width:100%;
+height:100%;
+top:0;
+left:0;
+pointer-events:none;
+z-index:-1;
+overflow:hidden;
+}
+
+.floating-hearts::before,
+.floating-hearts::after{
+content:"♡";
+position:absolute;
+font-size:30px;
+color:rgba(239,163,200,.4);
+animation:float 10s linear infinite;
+}
+
+.floating-hearts::before{
+left:20%;
+}
+
+.floating-hearts::after{
+left:70%;
+animation-delay:4s;
+}
+
+@keyframes float{
+0%{
+transform:translateY(100vh);
+opacity:0;
+}
+20%{
+opacity:1;
+}
+100%{
+transform:translateY(-100px);
+opacity:0;
+}
+}
+
+/* ====================
+LOGIN PAGE
+==================== */
+
+#login-page{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+padding:20px;
+}
+
+.login-card{
+width:100%;
+max-width:400px;
+background:rgba(255,255,255,.6);
+backdrop-filter:blur(15px);
+padding:35px;
+border-radius:25px;
+box-shadow:0 10px 30px rgba(0,0,0,.08);
+animation:fadeUp 1s ease;
+}
+
+.login-card h1{
+text-align:center;
+margin-bottom:25px;
+font-size:2rem;
+}
+
+.input-group{
+display:flex;
+flex-direction:column;
+margin-bottom:20px;
+}
+
+.input-group label{
+margin-bottom:8px;
+font-weight:500;
+}
+
+.input-group input{
+padding:14px;
+border:none;
+outline:none;
+border-radius:12px;
+background:#fff;
+font-size:15px;
+}
+
+.hint{
+font-size:12px;
+margin-top:6px;
+opacity:.6;
+}
+
+#loginBtn{
+width:100%;
+padding:14px;
+border:none;
+border-radius:14px;
+background:#EFA3C8;
+color:white;
+font-weight:600;
+font-size:16px;
+cursor:pointer;
+transition:.3s;
+}
+
+#loginBtn:hover{
+transform:translateY(-3px);
+box-shadow:0 10px 20px rgba(239,163,200,.4);
+}
+
+#loginError{
+margin-top:15px;
+text-align:center;
+color:red;
+}
+
+/* ====================
+HIDDEN
+==================== */
+
+.hidden{
+display:none;
+}
+
+/* ====================
+SECTION
+==================== */
+
+section{
+padding:80px 20px;
+}
+
+/* ====================
+MUSIC PLAYER
+==================== */
+
+.music-section{
+display:flex;
+justify-content:center;
+}
+
+.music-player{
+background:white;
+padding:25px;
+border-radius:35px;
+width:320px;
+box-shadow:0 15px 30px rgba(0,0,0,.08);
+text-align:center;
+}
+
+.album-cover{
+width:100%;
+height:280px;
+object-fit:cover;
+border-radius:25px;
+margin-bottom:20px;
+}
+
+.music-player h2{
+font-size:1.8rem;
+}
+
+.music-player p{
+opacity:.7;
+margin-bottom:15px;
+}
+
+#progress{
+width:100%;
+accent-color:#EFA3C8;
+margin:15px 0;
+}
+
+.controls button{
+width:60px;
+height:60px;
+border:none;
+border-radius:50%;
+background:#EFA3C8;
+color:white;
+font-size:20px;
+cursor:pointer;
+}
+
+/* ====================
+HERO
+==================== */
+
+.hero{
+text-align:center;
+padding-top:120px;
+}
+
+.hero h1{
+font-size:3rem;
+line-height:1.3;
+animation:fadeUp 1.5s ease;
+}
+
+.hero p{
+margin-top:15px;
+font-size:1.1rem;
+opacity:.8;
+}
+
+/* ====================
+LOVE NOTES
+==================== */
+
+.notes-section h2{
+text-align:center;
+margin-bottom:40px;
+font-size:2rem;
+}
+
+.notes-container{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:20px;
+}
+
+.note{
+background:#fffdf7;
+padding:25px;
+border-radius:20px;
+box-shadow:0 10px 20px rgba(0,0,0,.06);
+transition:.4s;
+cursor:pointer;
+transform:rotate(-2deg);
+}
+
+.note:nth-child(even){
+transform:rotate(2deg);
+}
+
+.note:hover{
+transform:translateY(-10px) scale(1.03);
+}
+
+.note h3{
+margin-bottom:10px;
+color:#EFA3C8;
+}
+
+/* ====================
+REASON SECTION
+==================== */
+
+.reason-section h2{
+text-align:center;
+margin-bottom:40px;
+}
+
+.cards{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+gap:20px;
+}
+
+.flip-card{
+perspective:1000px;
+height:220px;
+}
+
+.flip-inner{
+position:relative;
+width:100%;
+height:100%;
+transition:transform .8s;
+transform-style:preserve-3d;
+cursor:pointer;
+}
+
+.flip-card:hover .flip-inner{
+transform:rotateY(180deg);
+}
+
+.front,
+.back{
+position:absolute;
+width:100%;
+height:100%;
+border-radius:20px;
+backface-visibility:hidden;
+display:flex;
+align-items:center;
+justify-content:center;
+padding:20px;
+text-align:center;
+}
+
+.front{
+background:#F7D6E0;
+font-size:3rem;
+font-weight:bold;
+}
+
+.back{
+background:white;
+transform:rotateY(180deg);
+box-shadow:0 10px 20px rgba(0,0,0,.08);
+}
+
+/* ====================
+SECRET MESSAGE
+==================== */
+
+.secret-section{
+text-align:center;
+}
+
+.lock-container{
+max-width:350px;
+margin:auto;
+}
+
+#lock{
+font-size:5rem;
+margin-bottom:20px;
+animation:bounce 2s infinite;
+}
+
+#pinInput{
+width:100%;
+padding:14px;
+border:none;
+border-radius:12px;
+margin-bottom:15px;
+}
+
+#unlockBtn{
+width:100%;
+padding:14px;
+border:none;
+background:#EFA3C8;
+color:white;
+border-radius:12px;
+cursor:pointer;
+}
+
+#pinError{
+margin-top:10px;
+color:red;
+}
+
+/* ====================
+LETTER
+==================== */
+
+.letter{
+max-width:850px;
+margin:auto;
+background:white;
+padding:35px;
+border-radius:25px;
+box-shadow:0 10px 25px rgba(0,0,0,.08);
+line-height:2;
+}
+
+.envelope{
+text-align:center;
+font-size:4rem;
+margin-bottom:20px;
+animation:floatEnvelope 3s infinite;
+}
+
+@keyframes floatEnvelope{
+50%{
+transform:translateY(-10px);
+}
+}
+
+/* ====================
+ENDING
+==================== */
+
+.ending{
+text-align:center;
+padding:150px 20px;
+}
+
+.ending h1{
+font-size:3rem;
+margin-bottom:15px;
+}
+
+.ending p{
+font-size:1.3rem;
+line-height:2;
+}
+
+/* ====================
+ANIMATION
+==================== */
+
+@keyframes fadeUp{
+from{
+opacity:0;
+transform:translateY(50px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+@keyframes bounce{
+50%{
+transform:translateY(-10px);
+}
+}
+
+/* ====================
+MOBILE
+==================== */
+
+@media(max-width:768px){
+
+.hero h1{
+font-size:2rem;
+}
+
+.music-player{
+width:100%;
+}
+
+.note{
+padding:20px;
+}
+
+.ending h1{
+font-size:2rem;
+}
+
+}
